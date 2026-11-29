@@ -70,12 +70,14 @@ if command -v gnome-extensions >/dev/null 2>&1; then
 fi
 
 # The running Shell only discovers new extensions after a restart, so enable the
-# UUID through GSettings as well to make it active on the next login. A versão
-# estável sai da lista: é o mesmo dock e registra as mesmas classes GObject, e
-# com as duas habilitadas o Shell aborta a Beta com "Type name ... already
-# registered". Ela continua instalada, só não roda junto.
+# UUID through GSettings as well to make it active on the next login. As outras
+# duas versões do dock (estável e Beta Zorin) saem da lista: as três são o mesmo
+# dock e registram as mesmas classes GObject, então com duas habilitadas o Shell
+# aborta a Beta com "Type name ... already registered". Elas continuam
+# instaladas, só não rodam junto.
+OTHERS="pad2ps-dock@rbtswift pad2ps-dock-beta-zorin@rbtswift"
 if command -v gjs >/dev/null 2>&1; then
-    gjs -c "const Gio = imports.gi.Gio; const s = new Gio.Settings({schema_id: 'org.gnome.shell'}); const list = s.get_strv('enabled-extensions').filter(u => u !== 'pad2ps-dock@rbtswift'); if (!list.includes('$UUID')) list.push('$UUID'); s.set_strv('enabled-extensions', list);" >/dev/null 2>&1 || true
+    gjs -c "const Gio = imports.gi.Gio; const s = new Gio.Settings({schema_id: 'org.gnome.shell'}); const others = '$OTHERS'.split(' '); const list = s.get_strv('enabled-extensions').filter(u => !others.includes(u)); if (!list.includes('$UUID')) list.push('$UUID'); s.set_strv('enabled-extensions', list);" >/dev/null 2>&1 || true
 fi
 
 VERSION_NAME="$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['version-name'])" "$ROOT/extension/metadata.json")"
@@ -98,6 +100,7 @@ Depois abra as preferências com:
 Se a barra não aparecer, confirme que a extensão está ativa:
   gnome-extensions enable pad2ps-dock-beta@rbtswift
 
-A versão estável (pad2ps-dock@rbtswift) fica desabilitada enquanto a Beta estiver
-habilitada: as duas são o mesmo dock e não podem rodar na mesma sessão.
+A versão estável (pad2ps-dock@rbtswift) e a Beta Zorin (pad2ps-dock-beta-zorin@rbtswift)
+ficam desabilitadas enquanto a Beta estiver habilitada: as três são o mesmo dock e
+registram os mesmos tipos GObject, então não podem rodar na mesma sessão.
 EOF

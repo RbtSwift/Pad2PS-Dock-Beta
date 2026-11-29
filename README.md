@@ -12,6 +12,12 @@ Não é uma reimplementação visual: os arquivos reais dos dois projetos foram 
 passaram a rodar sob **um único ciclo de vida** (`extension.js` / `prefs.js`), com o botão
 do menu inserido **dentro da barra do Dash to Panel** — não existem dois painéis.
 
+Canais irmãos: **Pad2PS Dock** (estável, `pad2ps-dock@rbtswift`), esta **Beta**
+(`pad2ps-dock-beta@rbtswift`) e **Pad2PS Dock Beta Zorin**
+(`RbtSwift/Pad2PS-Dock-Beta-Zorin`, UUID `pad2ps-dock-beta-zorin@rbtswift`), que parte
+deste mesmo código para testes ligados ao Zorin OS. Os três registram os mesmos tipos
+GObject, então só um roda por sessão — cada `install-local.sh` desabilita os outros dois.
+
 ## Arquitetura
 
 ```
